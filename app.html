@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOCCO Incident System</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --hocco-red: #E30613;
+      --hocco-pink: #FF4D6D;
+      --hocco-dark: #1a1a1a;
+      --hocco-light: #fff0f3;
+    }
+
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* ==================== TOP NAVIGATION ==================== */
+    .navbar {
+      background: linear-gradient(135deg, var(--hocco-red), var(--hocco-pink)) !important;
+      box-shadow: 0 6px 20px rgba(227, 6, 19, 0.35);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      padding: 12px 20px !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255,255,255,0.25);
+      color: white !important;
+      transform: translateY(-2px);
+    }
+
+    .content {
+      padding: 35px 40px;
+      min-height: calc(100vh - 76px);
+    }
+
+    /* ==================== CARDS & TABLES ==================== */
+    .card {
+      border: none;
+      box-shadow: 0 10px 30px rgba(227, 6, 19, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--hocco-red), var(--hocco-pink));
+      color: white;
+      font-weight: 600;
+    }
+
+    .table thead {
+      background: var(--hocco-red);
+      color: white;
+    }
+
+    .table th {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      padding: 14px 12px;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      font-weight: 500;
+    }
+
+    /* Pointer Hover Effect */
+    .pointer {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .pointer:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(227, 6, 19, 0.25) !important;
+    }
+
+    /* ==================== MODALS & POPUPS (Beautiful Red Theme) ==================== */
+    .modal-content {
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(227, 6, 19, 0.3);
+      border: none;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--hocco-red), var(--hocco-pink));
+      color: white;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+
+    .modal-header .btn-close {
+      filter: brightness(0) invert(1);
+    }
+
+    .btn-danger, .btn-primary {
+      background: linear-gradient(135deg, var(--hocco-red), var(--hocco-pink));
+      border: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-danger:hover, .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(227, 6, 19, 0.4);
+    }
+
+    .btn-success {
+      background: #28a745;
+      border: none;
+    }
+
+    /* Select2 Theme */
+    .select2-container--default .select2-selection--single {
+      border-radius: 8px;
+      height: 42px;
+      border: 1px solid #ddd;
+    }
+
+    .select2-container--default .select2-results__option--highlighted {
+      background: var(--hocco-red);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="https://via.placeholder.com/180x55/E30613/FFFFFF?text=HOCCO" 
+           alt="HOCCO Logo" height="48">
+      <span class="ms-3 fs-4 fw-bold">Incident System</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a href="#" onclick="loadPage('dashboard')" class="nav-link">Dashboard</a></li>
+        <li class="nav-item"><a href="#" onclick="loadPage('incidents')" class="nav-link">Incident Management</a></li>
+        <li class="nav-item" id="usersLink"><a href="#" onclick="loadPage('users')" class="nav-link">Users</a></li>
+        <li class="nav-item" id="mastersLink"><a href="#" onclick="loadPage('masters')" class="nav-link">Masters</a></li>
+        <li class="nav-item"><a href="#" onclick="loadPage('reports')" class="nav-link">Reports</a></li>
+        <li class="nav-item"><a href="#" onclick="loadPage('settings')" class="nav-link">Settings</a></li>
+      </ul>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 text-white">
+      <span id="userNameDisplay" class="fw-bold"></span>
+      <button onclick="logout()" class="btn btn-outline-light btn-sm px-3">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="content" id="mainContent"></div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
